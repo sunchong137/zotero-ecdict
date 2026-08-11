@@ -1,14 +1,18 @@
-# English → Chinese Selection Translator for Zotero
-![alt text](image.png)
-A self-contained Zotero 7/8/9 plugin that looks up short scientific English
+# English to Chinese Selection Translator for Zotero
+Old fashion selectrion translator, no AI API needed. 
+You can update the vocabulary following [MAINTAINER.md](MAINTAINER.md), or simply download the `.xpi` file and drag it to your Zotero plugins.
+
+Suitable for Zotero 7/8/9.
+Only looks up short scientific English
 terms in a bundled [ECDICT](https://github.com/skywind3000/ECDICT) SQLite
-database. Lookups stay on the computer.
+database. 
+Lookups stay on the computer.
 
 ## Install
 
 1. Download `english-chinese-selection-2.0.0.xpi`.
-2. In Zotero, open **Tools → Plugins** (called **Add-ons** in some versions).
-3. Click the gear icon and choose **Install Plugin From File…**.
+2. In Zotero, open **Tools --> Plugins** (called **Add-ons** in some versions).
+3. Drag the `.xpi` file into the window or click the gear icon and choose **Install Plugin From File…**.
 4. Select the `.xpi` file and restart Zotero if prompted.
 
 On first startup, the plugin extracts its bundled ECDICT database into the
