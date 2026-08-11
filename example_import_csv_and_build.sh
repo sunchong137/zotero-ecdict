@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Edit these three values for your batch release.
 CSV_FILE="example_vocabulary.csv"
-NEW_PLUGIN_VERSION="2.0.1"
+NEW_PLUGIN_VERSION="1.0.0"
 NEW_DATABASE_VERSION="2"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"

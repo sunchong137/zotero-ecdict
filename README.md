@@ -2,11 +2,11 @@
 Old fashion selectrion translator, no AI API needed. 
 You can update the vocabulary following [MAINTAINER.md](MAINTAINER.md), or simply download the `.xpi` file and drag it to your Zotero plugins.
 
-Suitable for Zotero 7/8/9.
-Only looks up short scientific English
-terms in a bundled [ECDICT](https://github.com/skywind3000/ECDICT) SQLite
-database. 
-Lookups stay on the computer.
+- Suitable for Zotero 7/8/9.
+- Dictionary is inherited from [ECDICT](https://github.com/skywind3000/ECDICT) and updated by Chong Sun <sunchong137@gmail.com>
+- Science vocab.
+- Lookups stay on the computer.
+
 
 ## Install
 
