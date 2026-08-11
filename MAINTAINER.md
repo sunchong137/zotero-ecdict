@@ -18,6 +18,14 @@ From this directory, run:
 python3 add_vocab.py --source
 ```
 
+For a complete Bash example that adds a word, verifies it, updates release
+versions, and builds the XPI, see `example_add_word_and_build.sh`. Edit the
+variables at the top, then run:
+
+```sh
+./example_add_word_and_build.sh
+```
+
 The script asks for:
 
 1. English word or term

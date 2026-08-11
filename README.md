@@ -50,6 +50,7 @@ that single file and can install it through Zotero's plugin manager.
 
 See [MAINTAINER.md](MAINTAINER.md) for guided vocabulary entry, database update,
 versioning, XPI rebuilding, validation, and release instructions.
+The reusable `example_add_word_and_build.sh` demonstrates the entire workflow.
 
 ## Build from source
 
