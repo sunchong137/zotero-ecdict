@@ -6,6 +6,7 @@
 - `manifest.json` contains the plugin version.
 - `bootstrap.js` contains the plugin code and database extraction version.
 - `add_vocab.py` is the guided vocabulary editor.
+- `import_vocab_csv.py` imports many entries in one database transaction.
 - `build_xpi.sh` validates the project and creates a new XPI.
 
 Close Zotero before editing a database that Zotero may have open.
@@ -46,6 +47,37 @@ senses:
 | Biology | `[生]` |
 | Medicine | `[医]` |
 | Computing | `[计]` |
+
+### Import many words from CSV
+
+Copy `example_vocabulary.csv`, then add or edit rows using these columns:
+
+```text
+word,phonetic,domain,chinese,definition,exchange
+```
+
+`word` and `chinese` are required. The other columns may be empty. Save the
+file as UTF-8 CSV. Quoted CSV fields are supported, so definitions may contain
+commas.
+
+Validate a file without changing the database:
+
+```sh
+python3 import_vocab_csv.py your_words.csv --check
+```
+
+Import it into the bundled source database:
+
+```sh
+python3 import_vocab_csv.py your_words.csv
+```
+
+To import, update both versions, and build one XPI, edit the three variables at
+the top of `example_import_csv_and_build.sh`, then run:
+
+```sh
+./example_import_csv_and_build.sh
+```
 
 The script asks before replacing an existing entry. To inspect the saved entry:
 
