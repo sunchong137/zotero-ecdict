@@ -9,10 +9,12 @@ var { NetUtil } = ChromeUtils.importESModule(
 
 const PLUGIN_ID = "english-chinese-selection@local";
 const EVENT_TYPE = "renderTextSelectionPopup";
+const PANEL_ID = "english-chinese-selection-panel";
 const MAX_TEXT_LENGTH = 120;
 const MAX_DEFINITION_LENGTH = 120;
 const MAX_DEFINITION_DISPLAY_LENGTH = 240;
-const ECDICT_DB_VERSION = 2;
+// Updated automatically by build_xpi.sh when ecdict.sqlite changes.
+const ECDICT_DB_REVISION = "bf008745372d";
 const translationCache = new Map();
 const definitionCache = new Map();
 let ecdictDB = null;
@@ -57,7 +59,7 @@ async function ensureECDICTDatabase(rootURI) {
   );
   const databasePath = PathUtils.join(
     storageDirectory,
-    `ecdict-v${ECDICT_DB_VERSION}.sqlite`
+    `ecdict-${ECDICT_DB_REVISION}.sqlite`
   );
   if (await IOUtils.exists(databasePath)) return databasePath;
 
@@ -227,6 +229,9 @@ function makeElement(doc, name, styles) {
 
 function renderSelectionTranslation(event) {
   const { doc, params, append } = event;
+  // A same-version reinstall can briefly leave Zotero's previous listener
+  // registered. Never append a second copy to the same selection popup.
+  if (doc.getElementById(PANEL_ID)) return;
   const text = getSelectedText(params);
   if (!text) return;
 
@@ -241,6 +246,7 @@ function renderSelectionTranslation(event) {
     lineHeight: "1.45",
     color: "inherit",
   });
+  panel.id = PANEL_ID;
 
   const makeTitle = (label, extraStyles) => {
     const title = makeElement(doc, "div", Object.assign({

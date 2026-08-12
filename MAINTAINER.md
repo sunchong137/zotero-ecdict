@@ -72,8 +72,8 @@ Import it into the bundled source database:
 python3 import_vocab_csv.py your_words.csv
 ```
 
-To import, update both versions, and build one XPI, edit the three variables at
-the top of `example_import_csv_and_build.sh`, then run:
+To import the CSV and rebuild one XPI, edit `CSV_FILE` at the top of
+`example_import_csv_and_build.sh`, then run:
 
 ```sh
 ./example_import_csv_and_build.sh
@@ -95,11 +95,9 @@ the change will not be included in a newly built XPI.
 ## Build an updated XPI
 
 1. Add or update vocabulary in the source database using `--source`.
-2. Increase `version` in `manifest.json`, for example from `2.0.0` to `2.0.1`.
-3. If the database schema or bundled database format changed, increase
-   `ECDICT_DB_VERSION` in `bootstrap.js`. Ordinary vocabulary additions do not
-   require this.
-4. Run:
+2. Keep `version` in `manifest.json` unchanged for routine dictionary updates.
+   Increase it only when you want to publish a new plugin release.
+3. Run:
 
 ```sh
 ./build_xpi.sh
@@ -134,7 +132,6 @@ To choose a different output path:
 4. Confirm Chinese translation, phonetic transcription, and English meaning.
 5. Upload the verified XPI to a GitHub Release.
 
-The embedded database is extracted only when the expected database version is
-not already present. If you need an existing installation to receive changed
-vocabulary immediately, increase `ECDICT_DB_VERSION` in `bootstrap.js` before
-building. This creates a fresh extracted database on the next plugin startup.
+The build script derives an internal database revision from the contents of
+`ecdict.sqlite`. When vocabulary changes, Zotero automatically extracts the
+new database even if the plugin version and XPI filename remain unchanged.
