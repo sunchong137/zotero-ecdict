@@ -12,9 +12,9 @@ const EVENT_TYPE = "renderTextSelectionPopup";
 const PANEL_ID = "english-chinese-selection-panel";
 const MAX_TEXT_LENGTH = 120;
 const MAX_DEFINITION_LENGTH = 120;
-const MAX_DEFINITION_DISPLAY_LENGTH = 240;
+const MAX_DEFINITION_DISPLAY_LENGTH = 480;
 // Updated automatically by build_xpi.sh when ecdict.sqlite changes.
-const ECDICT_DB_REVISION = "bf008745372d";
+const ECDICT_DB_REVISION = "dc25f148bf52";
 const translationCache = new Map();
 const definitionCache = new Map();
 let ecdictDB = null;
@@ -102,17 +102,23 @@ async function translateToChinese(text) {
     return translationCache.get(text);
   }
   const entry = await lookupECDICT(text);
+  const sourceTranslation = entry.lemma.translation || entry.exact.translation;
+  const sourceDefinition = `${entry.exact.definition}\n${entry.lemma.definition}`;
   const translated = extractChineseTerm(
-    entry.lemma.translation || entry.exact.translation,
-    `${entry.exact.definition}\n${entry.lemma.definition}`
+    sourceTranslation,
+    sourceDefinition
   );
   if (!translated) throw new Error("No local Chinese term found");
 
-  translationCache.set(text, translated);
+  const result = {
+    translation: translated,
+    subject: extractSubject(sourceTranslation, sourceDefinition),
+  };
+  translationCache.set(text, result);
   if (translationCache.size > 100) {
     translationCache.delete(translationCache.keys().next().value);
   }
-  return translated;
+  return result;
 }
 
 function normalizeLookupTerm(text) {
@@ -193,6 +199,31 @@ function extractEnglishMeaning(definition) {
   return shortenDefinition(lines.find((line) => scientific.test(line)) || lines[0] || "");
 }
 
+function extractSubject(translation, definition) {
+  const markers = {
+    "化": "Chemistry",
+    "物": "Physics",
+    "数": "Mathematics",
+    "生": "Biology",
+    "医": "Medicine",
+    "计": "Computing",
+  };
+  const marker = String(translation || "").match(/\[([化物数生医计])\]/);
+  if (marker) return markers[marker[1]];
+
+  const text = normalizeText(definition).toLowerCase();
+  const subjects = [
+    ["Chemistry", /atom|molecul|electron|chemical|ionic|covalent|compound|reaction/],
+    ["Physics", /physics|force|energy|quantum|wave|magnetic|electric|thermal/],
+    ["Mathematics", /mathemat|matrix|function|equation|number|probabil|geometry/],
+    ["Biology", /biolog|cell|gene|protein|enzyme|organism|chromosome/],
+    ["Medicine", /medical|medicine|disease|clinical|patient|diagnos|therap/],
+    ["Computing", /comput|software|algorithm|program|database|network/],
+  ];
+  const match = subjects.find(([, pattern]) => pattern.test(text));
+  return match ? match[0] : "General";
+}
+
 async function getScientificMeaning(text) {
   const key = text.toLowerCase();
   if (definitionCache.has(key)) {
@@ -204,6 +235,10 @@ async function getScientificMeaning(text) {
     return {
       title: "ECDICT",
       phonetic: entry.exact.phonetic || entry.lemma.phonetic,
+      subject: extractSubject(
+        entry.exact.translation || entry.lemma.translation,
+        entry.exact.definition || entry.lemma.definition
+      ),
       definition: extractEnglishMeaning(
         entry.exact.definition || entry.lemma.definition
       ),
@@ -227,6 +262,20 @@ function makeElement(doc, name, styles) {
   return element;
 }
 
+function widenSelectionPopup(panel) {
+  // Zotero's popup wrapper can impose a fixed width on its children. Walk only
+  // the small popup subtree (never body/html) and widen those wrappers too.
+  let container = panel.parentElement;
+  for (let level = 0; container && level < 3; level += 1) {
+    if (container === panel.ownerDocument.body ||
+        container === panel.ownerDocument.documentElement) break;
+    container.style.setProperty("width", "480px", "important");
+    container.style.setProperty("min-width", "480px", "important");
+    container.style.setProperty("max-width", "calc(100vw - 24px)", "important");
+    container = container.parentElement;
+  }
+}
+
 function renderSelectionTranslation(event) {
   const { doc, params, append } = event;
   // A same-version reinstall can briefly leave Zotero's previous listener
@@ -237,8 +286,9 @@ function renderSelectionTranslation(event) {
 
   const panel = makeElement(doc, "div", {
     boxSizing: "border-box",
-    maxWidth: "360px",
-    minWidth: "220px",
+    width: "460px",
+    maxWidth: "calc(100vw - 32px)",
+    minWidth: "320px",
     padding: "9px 10px",
     borderTop: "1px solid rgba(127, 127, 127, .28)",
     fontFamily: "system-ui, sans-serif",
@@ -328,15 +378,17 @@ function renderSelectionTranslation(event) {
     sourceLink
   );
   append(panel);
+  widenSelectionPopup(panel);
 
   if (text.length <= MAX_TEXT_LENGTH) {
-    translateToChinese(text).then((translated) => {
+    translateToChinese(text).then((result) => {
       if (!output.isConnected) return;
-      output.textContent = translated;
+      title.textContent = `中文翻译 · ${result.subject}`;
+      output.textContent = result.translation;
       copyButton.style.display = "inline-block";
       copyButton.addEventListener("click", async () => {
         try {
-          await doc.defaultView.navigator.clipboard.writeText(translated);
+          await doc.defaultView.navigator.clipboard.writeText(result.translation);
           copyButton.textContent = "Copied";
         } catch (error) {
           Zotero.debug(`${PLUGIN_ID}: clipboard error: ${error}`);
@@ -355,6 +407,7 @@ function renderSelectionTranslation(event) {
   if (text.length <= MAX_DEFINITION_LENGTH) {
     getScientificMeaning(text).then((meaning) => {
       if (!definitionOutput.isConnected) return;
+      definitionTitle.textContent = `Scientific meaning · ${meaning.subject}`;
       definitionOutput.textContent = meaning.definition;
       if (meaning.phonetic) {
         pronunciationOutput.textContent = `/${meaning.phonetic}/`;
