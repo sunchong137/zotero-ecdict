@@ -1,4 +1,4 @@
-# English to Chinese Selection Translator for Zotero
+# EN-CN Translation for Sci
 Old fashion selectrion translator, no AI API needed. 
 You can update the vocabulary following [MAINTAINER.md](MAINTAINER.md), or simply download the `.xpi` file and drag it to your Zotero plugins.
 

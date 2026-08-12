@@ -14,7 +14,7 @@ const MAX_TEXT_LENGTH = 120;
 const MAX_DEFINITION_LENGTH = 120;
 const MAX_DEFINITION_DISPLAY_LENGTH = 480;
 // Updated automatically by build_xpi.sh when ecdict.sqlite changes.
-const ECDICT_DB_REVISION = "dc25f148bf52";
+const ECDICT_DB_REVISION = "428def90f410";
 const translationCache = new Map();
 const definitionCache = new Map();
 let ecdictDB = null;
