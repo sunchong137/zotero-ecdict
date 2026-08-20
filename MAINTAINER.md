@@ -46,7 +46,7 @@ senses:
 | Mathematics | `[数]` |
 | Biology | `[生]` |
 | Medicine | `[医]` |
-| Computing | `[计]` |
+| Computer Science | `[计]` |
 
 ### Import many words from CSV
 

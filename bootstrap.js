@@ -14,7 +14,7 @@ const MAX_TEXT_LENGTH = 120;
 const MAX_DEFINITION_LENGTH = 120;
 const MAX_DEFINITION_DISPLAY_LENGTH = 480;
 // Updated automatically by build_xpi.sh when ecdict.sqlite changes.
-const ECDICT_DB_REVISION = "428def90f410";
+const ECDICT_DB_REVISION = "c056e4502524";
 const translationCache = new Map();
 const definitionCache = new Map();
 let ecdictDB = null;
@@ -206,7 +206,7 @@ function extractSubject(translation, definition) {
     "数": "Mathematics",
     "生": "Biology",
     "医": "Medicine",
-    "计": "Computing",
+    "计": "Computer Science",
   };
   const marker = String(translation || "").match(/\[([化物数生医计])\]/);
   if (marker) return markers[marker[1]];
@@ -218,7 +218,7 @@ function extractSubject(translation, definition) {
     ["Mathematics", /mathemat|matrix|function|equation|number|probabil|geometry/],
     ["Biology", /biolog|cell|gene|protein|enzyme|organism|chromosome/],
     ["Medicine", /medical|medicine|disease|clinical|patient|diagnos|therap/],
-    ["Computing", /comput|software|algorithm|program|database|network/],
+    ["Computer Science", /comput|software|algorithm|program|database|network/],
   ];
   const match = subjects.find(([, pattern]) => pattern.test(text));
   return match ? match[0] : "General";

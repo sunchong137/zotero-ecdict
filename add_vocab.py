@@ -18,7 +18,7 @@ DOMAINS = {
     "3": ("Mathematics", "数"),
     "4": ("Biology", "生"),
     "5": ("Medicine", "医"),
-    "6": ("Computing", "计"),
+    "6": ("Computer Science", "计"),
     "7": ("General", ""),
 }
 
@@ -54,6 +54,8 @@ def choose_database(argument: str | None, source: bool) -> Path:
 def choose_domain(value: str | None) -> tuple[str, str]:
     if value:
         normalized = value.lower()
+        if normalized in {"computing", "computer_science", "computer science", "cs"}:
+            return "Computer Science", "计"
         for name, prefix in DOMAINS.values():
             if normalized in {name.lower(), prefix}:
                 return name, prefix
@@ -115,7 +117,7 @@ def main() -> None:
     parser.add_argument("--source", action="store_true", help="Edit the database bundled into shared XPIs")
     parser.add_argument("--word")
     parser.add_argument("--phonetic", default="")
-    parser.add_argument("--domain", help="chemistry, physics, mathematics, biology, medicine, computing, or general")
+    parser.add_argument("--domain", help="chemistry, physics, mathematics, biology, medicine, computer science, or general")
     parser.add_argument("--chinese")
     parser.add_argument("--definition", default="")
     parser.add_argument("--exchange", default="")
