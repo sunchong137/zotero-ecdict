@@ -1,8 +1,10 @@
-# EN-CN Translation for Sci
+# EN-CN Translation for Scientific Literature ｜ Zotero英文文献词典
+Zotero翻译插件 (中文翻译+英文释义)
+
 Old fashion selectrion translator, no AI API needed. 
 You can update the vocabulary following [MAINTAINER.md](MAINTAINER.md), or simply download the `.xpi` file and drag it to your Zotero plugins.
 
-- Suitable for Zotero 7/8/9.
+- Suitable for Zotero 7/8/9/10.
 - Dictionary is inherited from [ECDICT](https://github.com/skywind3000/ECDICT) and updated by Chong Sun <sunchong137@gmail.com>
 - Science vocab.
 - Lookups stay on the computer.

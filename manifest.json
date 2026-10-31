@@ -9,7 +9,7 @@
       "id": "english-chinese-selection@local",
       "update_url": "https://example.invalid/english-chinese-selection/updates.json",
       "strict_min_version": "7.0",
-      "strict_max_version": "9.*"
+      "strict_max_version": "10.*"
     }
   }
 }
